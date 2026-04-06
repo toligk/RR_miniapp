@@ -3,26 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Радио России — Москва 101.5</title>
-<script src="https://icecast-vgtrk.cdnvideo.ru/rrzonam_mp3_192kbps"></script>
+<title>Радио России</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;600&display=swap');
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg: rgb(0, 0, 100);
-    --fg: #ffffff;
-    --accent: rgba(255,255,255,0.12);
-    --accent2: rgba(255,255,255,0.25);
-  }
 
   html, body {
     height: 100%;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: 'Manrope', sans-serif;
     overflow: hidden;
+    background: #0d0f1a;
+    color: #fff;
+    font-family: 'Roboto', sans-serif;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }
@@ -32,467 +25,493 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 48px 32px 56px;
+    padding: 40px 28px 48px;
     min-height: 100dvh;
   }
 
-  /* Subtle noise overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* Glow blob */
-  body::after {
-    content: '';
-    position: fixed;
-    width: 420px;
-    height: 420px;
-    background: radial-gradient(circle, rgba(120,140,255,0.35) 0%, transparent 70%);
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -60%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .logo-wrap {
-    position: relative;
-    z-index: 1;
+  /* ── LOGO ── */
+  .logo-section {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
+  }
+
+  .eq-logo {
+    width: 100%;
+    max-width: 320px;
+    height: 110px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .eq-bars-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 4px;
   }
 
-  /* Waveform bars logo */
+  .eq-bar-logo {
+    width: 5px;
+    border-radius: 2px;
+    transition: height 0.12s ease;
+    flex-shrink: 0;
+  }
+
+  .logo-text-wrap {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .logo-radio {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 30px;
+    letter-spacing: 0.14em;
+    color: rgba(160,175,220,0.85);
+    text-transform: uppercase;
+  }
+
+  .logo-russia {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 30px;
+    letter-spacing: 0.14em;
+    color: #ffffff;
+    text-transform: uppercase;
+  }
+
+  .freq-badge {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .freq-city {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+  }
+
+  .freq-num {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .freq-unit {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.12em;
+  }
+
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    padding: 4px 16px;
+    border: 1px solid rgba(100,120,200,0.25);
+    border-radius: 20px;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: rgba(255,255,255,0.25);
+    transition: all 0.4s;
+  }
+
+  .live-badge.on {
+    border-color: rgba(100,140,255,0.55);
+    color: rgba(180,200,255,0.85);
+    background: rgba(60,80,200,0.1);
+  }
+
+  .live-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    transition: background 0.4s, box-shadow 0.4s;
+    flex-shrink: 0;
+  }
+
+  .live-badge.on .live-dot {
+    background: #5577ff;
+    box-shadow: 0 0 8px #5577ff;
+    animation: blink 1.3s infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  /* ── PLAY ── */
+  .play-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .play-outer {
+    position: relative;
+    width: 96px; height: 96px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .ring-wrap {
+    position: absolute;
+    inset: -16px;
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+  }
+  .ring-wrap.active { opacity: 1; }
+  .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring-track {
+    fill: none;
+    stroke: rgba(80,100,200,0.2);
+    stroke-width: 1;
+    stroke-dasharray: 5 5;
+    animation: spin 10s linear infinite;
+    transform-origin: 50% 50%;
+    transform-box: fill-box;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .play-btn {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #3d50c3, #2535a0);
+    border: 1.5px solid rgba(120,150,255,0.35);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.15s, box-shadow 0.3s;
+    position: relative; z-index: 1;
+    box-shadow: 0 4px 24px rgba(40,60,180,0.45);
+  }
+
+  .play-btn:active { transform: scale(0.91); }
+  .play-btn.playing {
+    box-shadow: 0 0 0 1px rgba(100,140,255,0.28),
+                0 0 42px rgba(60,80,200,0.55),
+                0 4px 24px rgba(40,60,180,0.5);
+  }
+
+  .play-btn svg { fill: rgba(255,255,255,0.95); width: 34px; height: 34px; }
+
+  /* ── WAVEFORM ── */
   .waveform {
     display: flex;
     align-items: center;
     gap: 3px;
-    height: 56px;
-    margin-bottom: 12px;
+    height: 24px;
+    opacity: 0;
+    transition: opacity 0.5s;
   }
-
-  .waveform .bar {
-    width: 4px;
+  .waveform.active { opacity: 1; }
+  .w-bar {
+    width: 3px;
     border-radius: 2px;
-    background: rgba(255,255,255,0.7);
-    transform-origin: center;
-    transition: height 0.1s;
+    background: rgba(100,130,255,0.65);
+    height: 4px;
+    transition: height 0.11s ease;
   }
 
-  .waveform.playing .bar {
-    animation: wave var(--d, 0.8s) ease-in-out infinite alternate;
-    animation-delay: var(--delay, 0s);
-  }
-
-  @keyframes wave {
-    from { height: var(--min, 8px); }
-    to   { height: var(--max, 48px); }
-  }
-
-  .station-name {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 32px;
-    letter-spacing: 0.12em;
-    color: #fff;
-    line-height: 1;
-    text-align: center;
-  }
-
-  .station-name span {
-    color: rgba(255,255,255,0.5);
-    font-size: 13px;
-    font-family: 'Manrope', sans-serif;
-    font-weight: 300;
-    letter-spacing: 0.25em;
-    display: block;
-    margin-top: 4px;
-    text-transform: uppercase;
-  }
-
-  /* Center area */
-  .center {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
-  }
-
-  /* Live indicator */
-  .live-badge {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
-    margin-bottom: 36px;
-    transition: color 0.3s;
-  }
-
-  .live-badge.active { color: rgba(255,255,255,0.9); }
-
-  .live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.3);
-    transition: background 0.3s;
-  }
-
-  .live-badge.active .live-dot {
-    background: #fff;
-    box-shadow: 0 0 8px #fff;
-    animation: pulse 1.4s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%,100% { opacity: 1; transform: scale(1); }
-    50%      { opacity: 0.5; transform: scale(0.8); }
-  }
-
-  /* Play button */
-  .play-btn {
-    width: 88px;
-    height: 88px;
-    border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.9);
-    background: transparent;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-    -webkit-tap-highlight-color: transparent;
-    position: relative;
-  }
-
-  .play-btn:active { transform: scale(0.93); }
-
-  .play-btn.loading {
-    border-color: rgba(255,255,255,0.3);
-  }
-
-  .play-btn.playing {
-    background: rgba(255,255,255,0.12);
-    box-shadow: 0 0 32px rgba(255,255,255,0.15);
-  }
-
-  .play-btn svg { transition: opacity 0.15s; }
-
-  /* Spinner for loading */
-  .spinner {
-    position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    border: 2px solid transparent;
-    border-top-color: #fff;
-    animation: spin 0.8s linear infinite;
-    display: none;
-  }
-
-  .play-btn.loading .spinner { display: block; }
-  .play-btn.loading svg { opacity: 0.3; }
-
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* Controls */
-  .controls {
-    position: relative;
-    z-index: 1;
+  /* ── CONTROLS ── */
+  .controls-section {
     width: 100%;
-    max-width: 280px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    align-items: center;
+    gap: 16px;
   }
 
   .volume-row {
     display: flex;
     align-items: center;
     gap: 14px;
+    width: 100%;
   }
 
-  /* Mute button */
-  .mute-btn {
-    width: 36px;
-    height: 36px;
-    border: none;
-    background: none;
+  .icon-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
     cursor: pointer;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.8;
-    transition: opacity 0.2s;
+    display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
-    padding: 0;
+    transition: background 0.2s, border-color 0.2s, transform 0.1s;
   }
-  .mute-btn:active { opacity: 0.4; }
-  .mute-btn.muted { opacity: 0.35; }
+  .icon-btn:active { transform: scale(0.9); }
+  .icon-btn.muted { background: rgba(80,100,200,0.22); border-color: rgba(100,140,255,0.45); }
+  .icon-btn svg { fill: rgba(255,255,255,0.7); width: 18px; height: 18px; }
 
-  /* Volume slider */
-  input[type="range"] {
+  input[type=range] {
     -webkit-appearance: none;
+    appearance: none;
     flex: 1;
-    height: 2px;
-    background: rgba(255,255,255,0.25);
-    border-radius: 1px;
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
     outline: none;
     cursor: pointer;
   }
 
-  input[type="range"]::-webkit-slider-runnable-track {
-    height: 2px;
-    border-radius: 1px;
-  }
-
-  input[type="range"]::-webkit-slider-thumb {
+  input[type=range]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 18px;
-    height: 18px;
+    width: 18px; height: 18px;
     border-radius: 50%;
-    background: #fff;
-    margin-top: -8px;
-    box-shadow: 0 0 10px rgba(255,255,255,0.3);
+    background: #5566dd;
+    border: 2px solid rgba(255,255,255,0.75);
+    box-shadow: 0 0 8px rgba(80,100,220,0.7);
     transition: transform 0.15s;
   }
-
-  input[type="range"]:active::-webkit-slider-thumb {
-    transform: scale(1.25);
+  input[type=range]:active::-webkit-slider-thumb { transform: scale(1.25); }
+  input[type=range]::-moz-range-thumb {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: #5566dd;
+    border: 2px solid rgba(255,255,255,0.75);
   }
 
-  /* Volume track fill done via JS gradient */
+  .vol-val {
+    font-size: 11px;
+    color: rgba(255,255,255,0.28);
+    min-width: 32px;
+    text-align: right;
+    letter-spacing: 0.05em;
+  }
 
-  .vol-label {
+  .status-text {
     font-size: 11px;
     font-weight: 300;
-    letter-spacing: 0.1em;
-    color: rgba(255,255,255,0.4);
-    text-align: right;
-    min-width: 28px;
+    letter-spacing: 0.22em;
+    color: rgba(255,255,255,0.22);
+    text-transform: uppercase;
+    min-height: 14px;
+    text-align: center;
+    transition: color 0.4s;
   }
-
-  audio { display: none; }
+  .status-text.on { color: rgba(160,180,255,0.65); }
 </style>
 </head>
 <body>
 
-<!-- Logo area -->
-<div class="logo-wrap">
-  <div class="waveform" id="waveform"></div>
-  <div class="station-name">
-    Радио России
-    <span>Москва · 101.5 FM</span>
+<!-- LOGO -->
+<div class="logo-section">
+  <div class="eq-logo">
+    <div class="eq-bars-bg" id="logoBars"></div>
+    <div class="logo-text-wrap">
+      <span class="logo-radio">Радио</span><span class="logo-russia">России</span>
+    </div>
   </div>
-</div>
-
-<!-- Center: live + play -->
-<div class="center">
+  <div class="freq-badge">
+    <span class="freq-city">Москва</span>
+    <span class="freq-num">101.5</span>
+    <span class="freq-unit">FM</span>
+  </div>
   <div class="live-badge" id="liveBadge">
     <div class="live-dot"></div>
-    В ЭФИРЕ
+    <span>В ЭФИРЕ</span>
   </div>
-
-  <button class="play-btn" id="playBtn" aria-label="Воспроизвести">
-    <div class="spinner"></div>
-    <svg id="iconPlay" width="28" height="28" viewBox="0 0 28 28" fill="none">
-      <path d="M8 5L23 14L8 23V5Z" fill="white"/>
-    </svg>
-    <svg id="iconPause" width="28" height="28" viewBox="0 0 28 28" fill="none" style="display:none">
-      <rect x="6" y="5" width="5" height="18" rx="2" fill="white"/>
-      <rect x="17" y="5" width="5" height="18" rx="2" fill="white"/>
-    </svg>
-  </button>
 </div>
 
-<!-- Volume controls -->
-<div class="controls">
-  <div class="volume-row">
-    <button class="mute-btn" id="muteBtn" aria-label="Mute">
-      <svg id="iconVol" width="22" height="22" viewBox="0 0 22 22" fill="none">
-        <path d="M3 8H7L12 4V18L7 14H3V8Z" fill="white"/>
-        <path d="M15 8C16.5 9 16.5 13 15 14" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M17.5 6C20 8 20 14 17.5 16" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+<!-- PLAY -->
+<div class="play-section">
+  <div class="play-outer">
+    <div class="ring-wrap" id="ringWrap">
+      <svg viewBox="0 0 128 128">
+        <circle class="ring-track" cx="64" cy="64" r="61"/>
       </svg>
-      <svg id="iconMute" width="22" height="22" viewBox="0 0 22 22" fill="none" style="display:none">
-        <path d="M3 8H7L12 4V18L7 14H3V8Z" fill="white"/>
-        <line x1="15" y1="8" x2="20" y2="14" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="20" y1="8" x2="15" y2="14" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+    </div>
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">
+      <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+  </div>
+
+  <div class="waveform" id="waveform">
+    <div class="w-bar"></div><div class="w-bar"></div><div class="w-bar"></div>
+    <div class="w-bar"></div><div class="w-bar"></div><div class="w-bar"></div>
+    <div class="w-bar"></div><div class="w-bar"></div><div class="w-bar"></div>
+    <div class="w-bar"></div><div class="w-bar"></div><div class="w-bar"></div>
+    <div class="w-bar"></div><div class="w-bar"></div><div class="w-bar"></div>
+  </div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls-section">
+  <div class="volume-row">
+    <button class="icon-btn" id="muteBtn" onclick="toggleMute()">
+      <svg id="volIcon" viewBox="0 0 24 24">
+        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
       </svg>
     </button>
-
-    <input type="range" id="volSlider" min="0" max="100" value="80" aria-label="Громкость">
-
-    <div class="vol-label" id="volLabel">80</div>
+    <input type="range" id="volSlider" min="0" max="100" value="80" step="1" oninput="onVolInput(this.value)">
+    <span class="vol-val" id="volVal">80%</span>
   </div>
+  <div class="status-text" id="statusText">Нажмите ▶ для начала</div>
 </div>
 
-<audio id="audio" preload="none"></audio>
-
 <script>
-// ── Waveform bars ──────────────────────────────────────────────
-const wf = document.getElementById('waveform');
-const barHeights = [12,22,34,28,44,18,38,52,30,20,46,56,36,26,48,42,16,32,50,24,40,14,38,28,44,20,36,18,30,52,22,44];
-barHeights.forEach((h, i) => {
-  const b = document.createElement('div');
-  b.className = 'bar';
-  const min = Math.max(4, h * 0.3);
-  b.style.cssText = `height:${min}px;--min:${min}px;--max:${h}px;--d:${(0.6 + Math.random()*0.7).toFixed(2)}s;--delay:${(Math.random()*0.5).toFixed(2)}s`;
-  wf.appendChild(b);
-});
-
-// ── HLS stream ────────────────────────────────────────────────
-const STREAM = 'https://icecast-vgtrk.cdnvideo.ru/voiceofrussia_mp3_128kbps';
-// fallback direct stream (Radio Russia official)
-const STREAMS = [
-  'https://icecast-vgtrk.cdnvideo.ru/rr_mp3_128kbps',
-  'https://pub0302.101.ru:8443/stream/pro/aac/64/101',
-];
-
-const audio = document.getElementById('audio');
-const playBtn = document.getElementById('playBtn');
-const iconPlay = document.getElementById('iconPlay');
-const iconPause = document.getElementById('iconPause');
-const liveBadge = document.getElementById('liveBadge');
-const muteBtn = document.getElementById('muteBtn');
-const iconVol = document.getElementById('iconVol');
-const iconMute = document.getElementById('iconMute');
-const volSlider = document.getElementById('volSlider');
-const volLabel = document.getElementById('volLabel');
-const waveform = document.getElementById('waveform');
-
-let playing = false;
-let loading = false;
-let hls = null;
-let streamIndex = 0;
-
-function setVolTrack(v) {
-  volSlider.style.background = `linear-gradient(to right, rgba(255,255,255,0.9) ${v}%, rgba(255,255,255,0.2) ${v}%)`;
-}
-
-function setVolume(v) {
-  audio.volume = v / 100;
-  volLabel.textContent = v;
-  setVolTrack(v);
-}
-
-setVolTrack(80);
-audio.volume = 0.8;
-
-function setupHLS(url) {
-  if (Hls.isSupported()) {
-    if (hls) { hls.destroy(); hls = null; }
-    hls = new Hls({ lowLatencyMode: true });
-    hls.loadSource(url);
-    hls.attachMedia(audio);
-    hls.on(Hls.Events.MANIFEST_PARSED, () => { audio.play(); });
-    hls.on(Hls.Events.ERROR, (e, data) => {
-      if (data.fatal) tryNext();
-    });
-  } else if (audio.canPlayType('application/vnd.apple.mpegurl')) {
-    audio.src = url;
-    audio.play();
-  } else {
-    tryNext();
+  if (window.Telegram?.WebApp) {
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+    try { tg.setBackgroundColor('#0d0f1a'); } catch(e){}
+    try { tg.setHeaderColor('#0d0f1a'); } catch(e){}
   }
-}
 
-function tryNext() {
-  streamIndex++;
-  if (streamIndex < STREAMS.length) {
-    // Try plain mp3 stream
-    audio.src = STREAMS[streamIndex];
-    audio.play().catch(tryNext);
-  } else {
-    setLoadingState(false);
-    setPlayingState(false);
+  // Build logo bars to match the brand
+  const logoHeights = [16,24,38,20,32,52,28,16,46,60,38,22,68,50,32,20,74,56,36,22,62,44,28,18,50,38,26,14];
+  const topColors   = ['#9090cc','#7e88c8','#6c7ec4','#5a72be','#4a65b8','#3c55b0','#2e45a8'];
+  const botColors   = ['#4455aa','#3848a2','#2c3c9a','#222e90','#1a2386','#14187c','#0e1272'];
+
+  const logoBarsEl = document.getElementById('logoBars');
+  const mid = (logoHeights.length - 1) / 2;
+
+  logoHeights.forEach((h, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'eq-bar-logo';
+    const dist = Math.abs(i - mid) / mid;
+    const ci = Math.min(Math.floor(dist * topColors.length), topColors.length - 1);
+    bar.style.height = h + 'px';
+    bar.style.background = i < logoHeights.length / 2 ? topColors[ci] : botColors[ci];
+    bar.style.opacity = (0.55 + 0.45 * (1 - dist)).toFixed(2);
+    logoBarsEl.appendChild(bar);
+  });
+
+  // Audio state
+  const STREAM = 'https://icecast-vgtrk.cdnvideo.ru/rrzonam_mp3_192kbps';
+  let audio = null, playing = false, muted = false, prevVol = 80;
+  let eqInt = null, logoInt = null;
+
+  const playBtn    = document.getElementById('playBtn');
+  const playIcon   = document.getElementById('playIcon');
+  const ringWrap   = document.getElementById('ringWrap');
+  const waveform   = document.getElementById('waveform');
+  const liveBadge  = document.getElementById('liveBadge');
+  const muteBtn    = document.getElementById('muteBtn');
+  const volIcon    = document.getElementById('volIcon');
+  const volSlider  = document.getElementById('volSlider');
+  const volVal     = document.getElementById('volVal');
+  const statusEl   = document.getElementById('statusText');
+  const waveBars   = document.querySelectorAll('.w-bar');
+  const logoBarsAll= document.querySelectorAll('.eq-bar-logo');
+
+  function setStatus(t, on) {
+    statusEl.textContent = t;
+    statusEl.className = 'status-text' + (on ? ' on' : '');
   }
-}
 
-function setLoadingState(v) {
-  loading = v;
-  playBtn.classList.toggle('loading', v);
-}
-
-function setPlayingState(v) {
-  playing = v;
-  playBtn.classList.toggle('playing', v);
-  iconPlay.style.display = v ? 'none' : 'block';
-  iconPause.style.display = v ? 'block' : 'none';
-  liveBadge.classList.toggle('active', v);
-  waveform.classList.toggle('playing', v);
-}
-
-function startPlay() {
-  setLoadingState(true);
-  streamIndex = 0;
-  // Try mp3 direct stream first (most compatible)
-  audio.src = STREAMS[0];
-  audio.play().catch(() => tryNext());
-}
-
-function stopPlay() {
-  if (hls) { hls.destroy(); hls = null; }
-  audio.pause();
-  audio.src = '';
-  setPlayingState(false);
-  setLoadingState(false);
-}
-
-playBtn.addEventListener('click', () => {
-  if (loading) return;
-  if (playing) { stopPlay(); } else { startPlay(); }
-});
-
-audio.addEventListener('playing', () => {
-  setLoadingState(false);
-  setPlayingState(true);
-});
-
-audio.addEventListener('waiting', () => setLoadingState(true));
-audio.addEventListener('canplay', () => setLoadingState(false));
-
-audio.addEventListener('error', () => {
-  if (playing || loading) tryNext();
-});
-
-// Mute
-muteBtn.addEventListener('click', () => {
-  audio.muted = !audio.muted;
-  muteBtn.classList.toggle('muted', audio.muted);
-  iconVol.style.display = audio.muted ? 'none' : 'block';
-  iconMute.style.display = audio.muted ? 'block' : 'none';
-});
-
-// Volume
-volSlider.addEventListener('input', () => {
-  const v = +volSlider.value;
-  setVolume(v);
-  if (audio.muted && v > 0) {
-    audio.muted = false;
-    muteBtn.classList.remove('muted');
-    iconVol.style.display = 'block';
-    iconMute.style.display = 'none';
+  function setLive(on) {
+    liveBadge.className = 'live-badge' + (on ? ' on' : '');
   }
-});
 
-// Telegram WebApp init
-if (window.Telegram?.WebApp) {
-  Telegram.WebApp.ready();
-  Telegram.WebApp.expand();
-}
+  function setPlayingUI(on) {
+    playIcon.innerHTML = on
+      ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+      : '<path d="M8 5v14l11-7z"/>';
+    playBtn.classList.toggle('playing', on);
+    ringWrap.classList.toggle('active', on);
+    waveform.classList.toggle('active', on);
+
+    if (on) {
+      eqInt   = setInterval(() => waveBars.forEach(b => b.style.height = (3 + Math.random()*18).toFixed(0)+'px'), 130);
+      logoInt = setInterval(() => {
+        logoBarsAll.forEach((b, i) => {
+          const base = logoHeights[i];
+          const h = Math.max(5, base + (Math.random()-.5)*base*.55);
+          b.style.height = h.toFixed(0)+'px';
+        });
+      }, 150);
+    } else {
+      clearInterval(eqInt); clearInterval(logoInt);
+      waveBars.forEach(b => b.style.height = '4px');
+      logoBarsAll.forEach((b,i) => b.style.height = logoHeights[i]+'px');
+    }
+  }
+
+  function togglePlay() { playing ? stopAudio() : startAudio(); }
+
+  function startAudio() {
+    setStatus('Подключение...', false);
+    setLive(false);
+
+    if (!audio) {
+      audio = new Audio();
+      audio.crossOrigin = 'anonymous';
+
+      audio.addEventListener('playing', () => {
+        playing = true;
+        setPlayingUI(true);
+        setLive(true);
+        setStatus('Трансляция идёт', true);
+      });
+      audio.addEventListener('waiting', () => setStatus('Буферизация...', false));
+      audio.addEventListener('error',   () => {
+        playing = false;
+        setPlayingUI(false); setLive(false);
+        setStatus('Ошибка соединения', false);
+      });
+      audio.addEventListener('pause', () => {
+        if (!playing) return;
+        playing = false;
+        setPlayingUI(false); setLive(false);
+        setStatus('Остановлено', false);
+      });
+    }
+
+    audio.src = STREAM + '?_=' + Date.now();
+    audio.volume = volSlider.value / 100;
+    audio.muted = muted;
+    audio.play().catch(e => { console.error(e); setStatus('Не удалось запустить', false); });
+  }
+
+  function stopAudio() {
+    if (audio) { audio.pause(); audio.src = ''; }
+    playing = false;
+    setPlayingUI(false); setLive(false);
+    setStatus('Остановлено', false);
+  }
+
+  function onVolInput(v) {
+    volVal.textContent = v + '%';
+    if (audio) audio.volume = v / 100;
+    if (parseInt(v) === 0) { muted = true; setMutedUI(true); }
+    else if (muted) { muted = false; setMutedUI(false); }
+    if (v > 0) prevVol = v;
+  }
+
+  function toggleMute() {
+    muted = !muted;
+    if (muted) {
+      prevVol = volSlider.value > 0 ? volSlider.value : prevVol;
+      volSlider.value = 0; volVal.textContent = '0%';
+    } else {
+      volSlider.value = prevVol; volVal.textContent = prevVol + '%';
+    }
+    if (audio) { audio.volume = muted ? 0 : prevVol/100; audio.muted = muted; }
+    setMutedUI(muted);
+  }
+
+  function setMutedUI(on) {
+    muteBtn.classList.toggle('muted', on);
+    volIcon.innerHTML = on
+      ? '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>'
+      : '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
+  }
 </script>
 </body>
 </html>
