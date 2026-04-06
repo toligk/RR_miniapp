@@ -463,7 +463,7 @@
       audio.addEventListener('error',   () => {
         playing = false;
         setPlayingUI(false); setLive(false);
-        setStatus('Ошибка соединения', false);
+        setStatus('Остановлено', false);
       });
       audio.addEventListener('pause', () => {
         if (!playing) return;
